@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop to Cash — கிராப் டு கேஷ்</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paddy: #164B35;
+      --forest: #236B45;
+      --gold: #E7B43C;
+      --mint: #E5F0E9;
+      --bg: #F5F7F2;
+      --card: #FFFFFF;
+      --text: #24332A;
+      --muted: #5A6D62;
+    }
+    body.dark {
+      --bg: #101C17;
+      --card: #1C2A22;
+      --text: #F0F5F1;
+      --muted: #A9BEB1;
+      --mint: #1A3327;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid rgba(22,75,53,0.12);
+      padding: 12px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--paddy); }
+    body.dark .brand { color: var(--gold); }
+    .badge-logo { background: var(--paddy); color: var(--gold); width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid rgba(22,75,53,0.2);
+      background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-family: inherit;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--paddy); color: #fff; border-color: var(--paddy); }
+    .btn-gold { background: var(--gold); color: var(--paddy); border-color: var(--gold); }
+    .hero {
+      background: linear-gradient(135deg, var(--paddy), var(--forest));
+      color: #fff; padding: 42px 24px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 20px; }
+    .pill { display: inline-block; background: rgba(231,180,60,0.2); color: var(--gold); padding: 6px 14px; border-radius: 99px; font-weight: 600; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 18px;
+      box-shadow: 0 4px 18px rgba(22,75,53,0.07);
+      border: 1px solid rgba(22,75,53,0.08);
+    }
+    .metric { font-size: 1.7rem; font-weight: 700; color: var(--paddy); }
+    body.dark .metric { color: var(--gold); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab.active { background: var(--paddy); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(22,75,53,0.25);
+      background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 10px;
+    }
+    .tag { display: inline-block; background: var(--mint); color: var(--paddy); padding: 3px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; }
+    body.dark .tag { color: var(--gold); }
+    .status-bar { background: var(--mint); padding: 10px 16px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="badge-logo">C2C</div>
+      <span id="hdrTitle">கிராப் டு கேஷ் (Crop to Cash)</span>
+    </div>
+    <nav>
+      <button onclick="toggleLang()" id="langBtn">EN / தமிழ்</button>
+      <button onclick="document.body.classList.toggle('dark')" id="themeBtn">🌙 Theme</button>
+      <a class="btn" href="/docs" target="_blank">Swagger API Docs</a>
+      <button class="btn-gold" onclick="showTab('auth')">Login / Demo</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill" id="tagline">ஒவ்வொரு பயிர் கழிவிலும் ஒரு புதிய வருமானம்.</span>
+      <h1 id="heroTitle" style="margin:12px 0 8px;font-size:2.1rem;">உங்கள் விவசாயக் கழிவுகள் இனி வருமானமாக மாறட்டும்!</h1>
+      <p id="heroSub" style="max-width:680px;opacity:0.92;">விவசாயக் கழிவுகளை மதிப்புமிக்க பசுமைப் பொருட்களாக மாற்றும் நிறுவனங்களுடன் இணையுங்கள்.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <button class="btn-gold" onclick="showTab('materials')" id="ctaMat">Explore Raw Materials</button>
+        <button class="btn" onclick="showTab('scanner')" id="ctaScan">AI Waste Scanner</button>
+        <button class="btn" onclick="showTab('products')" id="ctaProd">Eco Products</button>
+        <button class="btn" onclick="showTab('trace')" id="ctaTrace">QR Traceability</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="status-bar">
+      <span id="authStatus">Not logged in — browse public marketplaces or sign in with a Demo account.</span>
+      <span id="cartStatus"></span>
+    </div>
+
+    <div class="grid" id="impactGrid"></div>
+
+    <div class="tabs" style="margin-top:24px;">
+      <button class="tab active" data-tab="materials" onclick="showTab('materials')">Raw Materials (20)</button>
+      <button class="tab" data-tab="scanner" onclick="showTab('scanner')">AI Waste Scanner</button>
+      <button class="tab" data-tab="products" onclick="showTab('products')">Eco Products (10)</button>
+      <button class="tab" data-tab="trace" onclick="showTab('trace')">QR Traceability</button>
+      <button class="tab" data-tab="auth" onclick="showTab('auth')">Demo Login & OTP</button>
+    </div>
+
+    <section id="tab-materials" class="panel active">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="matSearch" placeholder="Search coconut husk, Pollachi, Madurai..." style="max-width:300px;margin:0;" />
+        <select id="matDistrict" style="max-width:220px;margin:0;">
+          <option value="">All Districts</option>
+          <option>Coimbatore</option><option>Madurai</option><option>Theni</option>
+          <option>Dindigul</option><option>Virudhunagar</option><option>Erode</option>
+          <option>Thanjavur</option><option>Tirunelveli</option><option>Salem</option><option>Ramanathapuram</option>
+        </select>
+        <button class="btn-primary" onclick="loadListings()">Filter</button>
+      </div>
+      <div class="grid" id="listingsGrid"></div>
+    </section>
+
+    <section id="tab-scanner" class="panel">
+      <div class="card" style="max-width:680px;">
+        <h2 style="margin-top:0;">AI Waste Scanner (POST /api/v1/scan)</h2>
+        <p style="color:var(--muted);">Upload a photo of coconut husk, coconut shell, rice husk, bagasse, banana stem, groundnut shell, maize cob, or paddy straw.</p>
+        <input type="file" id="scanFile" accept="image/*" />
+        <button class="btn-primary" onclick="runScan()">Scan Material</button>
+        <div id="scanOut" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-products" class="panel">
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <section id="tab-trace" class="panel">
+      <div class="card" style="max-width:720px;">
+        <h2 style="margin-top:0;">Public QR Product Traceability (Zero PII)</h2>
+        <div style="display:flex;gap:10px;">
+          <input id="batchInput" value="BATCH-C2C-2026-0001" style="margin:0;" />
+          <button class="btn-primary" onclick="loadTrace()">Trace Batch</button>
+        </div>
+        <div id="traceOut" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-auth" class="panel">
+      <div class="card" style="max-width:720px;">
+        <h2 style="margin-top:0;">Development Demo Logins</h2>
+        <p style="color:var(--muted);">Click any role below to authenticate with JWT against the live FastAPI backend:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="demoBtns"></div>
+        <hr style="margin:20px 0;opacity:0.2;" />
+        <h3>Phone OTP Flow (Dev Simulator)</h3>
+        <input id="otpPhone" value="+919840000101" />
+        <button class="btn-primary" onclick="sendOtp()">Request OTP</button>
+        <div id="otpResult" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lang = 'ta';
+    let token = null;
+    let currentUser = null;
+
+    const i18n = {
+      ta: {
+        tagline: 'ஒவ்வொரு பயிர் கழிவிலும் ஒரு புதிய வருமானம்.',
+        heroTitle: 'உங்கள் விவசாயக் கழிவுகள் இனி வருமானமாக மாறட்டும்!',
+        heroSub: 'விவசாயக் கழிவுகளை மதிப்புமிக்க பசுமைப் பொருட்களாக மாற்றும் நிறுவனங்களுடன் இணையுங்கள்.',
+      },
+      en: {
+        tagline: 'Turn Every Crop into an Opportunity.',
+        heroTitle: 'Your Farm Waste Has a Future.',
+        heroSub: 'Connect agricultural waste with businesses that transform it into valuable products.',
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'ta' ? 'en' : 'ta';
+      document.getElementById('tagline').textContent = i18n[lang].tagline;
+      document.getElementById('heroTitle').textContent = i18n[lang].heroTitle;
+      document.getElementById('heroSub').textContent = i18n[lang].heroSub;
+      loadListings();
+      loadProducts();
+    }
+
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    }
+
+    async function api(path, opts = {}) {
+      const headers = opts.headers || {};
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch('/api/v1' + path, { ...opts, headers });
+      const data = await res.json();
+      if (!res.ok) throw new Error(JSON.stringify(data));
+      return data;
+    }
+
+    async function loadImpact() {
+      const d = await api('/analytics/impact');
+      const items = [
+        ['Waste Recycled (kg)', d.waste_recycled_kg],
+        ['Farmers Connected', d.farmers_connected],
+        ['Eco Products', d.products_created],
+        ['Farmer Earnings (INR)', '₹' + d.farmer_earnings_inr],
+      ];
+      document.getElementById('impactGrid').innerHTML = items.map(([k, v]) =>
+        `<div class="card"><div class="metric">${v}</div><div style="color:var(--muted);font-size:0.9rem;">${k}</div></div>`
+      ).join('');
+    }
+
+    async function loadListings() {
+      const search = document.getElementById('matSearch').value;
+      const dist = document.getElementById('matDistrict').value;
+      const qs = new URLSearchParams();
+      if (search) qs.set('search', search);
+      if (dist) qs.set('district', dist);
+      const data = await api('/listings?' + qs.toString());
+      document.getElementById('listingsGrid').innerHTML = data.items.map(item => `
+        <div class="card">
+          <span class="tag">${lang === 'ta' ? (item.category_name_ta || '') : (item.category_name_en || '')}</span>
+          <h3 style="margin:10px 0 6px;">${item.title}</h3>
+          <div>₹${item.expected_price}/${item.unit} • ${item.available_quantity} ${item.unit}</div>
+          <div style="color:var(--muted);font-size:0.88rem;margin:6px 0;">${item.village}, ${item.district} • ${item.farmer_name || 'Farmer'} ${item.farmer_verified ? '✅' : ''}</div>
+          <button class="btn-primary" onclick="sendQuote('${item.id}', ${item.expected_price})">Request Quotation</button>
+        </div>
+      `).join('') || '<div class="card">No listings found.</div>';
+    }
+
+    async function sendQuote(listingId, price) {
+      if (!token) { alert('Please login as a Buyer or Manufacturer in the Demo Login tab first.'); showTab('auth'); return; }
+      try {
+        await api('/quotations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ listing_id: listingId, quantity: 100, proposed_price: price, notes: 'Web portal quote' })
+        });
+        alert('Quotation sent successfully!');
+      } catch (e) { alert('Error: ' + e.message); }
+    }
+
+    async function loadProducts() {
+      const data = await api('/products');
+      document.getElementById('productsGrid').innerHTML = data.items.map(p => `
+        <div class="card">
+          <span class="tag">${p.category}</span>
+          <h3 style="margin:10px 0 6px;">${lang === 'ta' && p.name_ta ? p.name_ta : p.name}</h3>
+          <div style="font-weight:700;font-size:1.1rem;">₹${p.price}</div>
+          <div style="color:var(--muted);font-size:0.86rem;margin:6px 0;">Batch: ${p.batch_number} • Stock: ${p.stock} • Eco Score: ${p.eco_impact_score}/100</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn-primary" onclick="addToCart('${p.id}')">Add to Cart</button>
+            <button class="btn" onclick="document.getElementById('batchInput').value='${p.batch_number}';showTab('trace');loadTrace();">QR Trace</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function addToCart(pid) {
+      if (!token) { alert('Please login as Customer in Demo Login tab first.'); showTab('auth'); return; }
+      try {
+        const cart = await api('/cart/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: pid, quantity: 1 })
+        });
+        document.getElementById('cartStatus').textContent = `Cart: ${cart.items.length} items (₹${cart.total})`;
+        alert('Added to cart!');
+      } catch (e) { alert('Error: ' + e.message); }
+    }
+
+    async function runScan() {
+      const f = document.getElementById('scanFile').files[0];
+      if (!f) { alert('Select an image file first'); return; }
+      const form = new FormData();
+      form.append('file', f);
+      const out = await api('/scan', { method: 'POST', body: form });
+      document.getElementById('scanOut').innerHTML = `
+        <div class="card" style="background:var(--mint);">
+          <h3>${out.name_ta} (${out.name_en}) — ${out.confidence}%</h3>
+          <p><strong>Estimated Price:</strong> ₹${out.estimated_min_price_per_kg} – ₹${out.estimated_max_price_per_kg} / kg</p>
+          <p><strong>Uses:</strong> ${out.possible_uses.join(', ')}</p>
+          <p><strong>Quality Tip:</strong> ${out.quality_suggestion}</p>
+          <p style="font-size:0.85rem;font-style:italic;">${lang === 'ta' ? out.recommendation_disclaimer_ta : out.recommendation_disclaimer}</p>
+          ${out.is_demo_fallback ? `<p style="font-size:0.82rem;color:#9a5b00;">Note: ${out.fallback_reason}</p>` : ''}
+        </div>
+      `;
+    }
+
+    async function loadTrace() {
+      const b = document.getElementById('batchInput').value.trim();
+      const d = await api('/traceability/batch/' + encodeURIComponent(b));
+      document.getElementById('traceOut').innerHTML = `
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+          <img src="/api/v1/traceability/batch/${encodeURIComponent(b)}/qr" width="110" height="110" style="border-radius:10px;border:1px solid #ddd;" />
+          <div>
+            <h3 style="margin:0;">${d.product_name || d.batch_number}</h3>
+            <div>Batch: ${d.batch_number} • Eco Impact Score: ${d.eco_impact_score || 85}/100</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Public Traceability Passport (Personal contacts & addresses hidden)</div>
+          </div>
+        </div>
+        ${d.steps.map(s => `
+          <div class="card" style="margin-bottom:8px;">
+            <strong>${lang === 'ta' ? s.title_ta : s.title_en}</strong>
+            <div>${s.organization} • ${s.location}</div>
+            ${s.quantity_info ? `<div style="font-size:0.88rem;color:var(--muted);">${s.quantity_info}</div>` : ''}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    const demoAccounts = [
+      ['+919840000101', 'Farmer (Muthukumaravel)'],
+      ['+919840000201', 'Buyer (Cauvery Agro)'],
+      ['+919840000301', 'Manufacturer (Pollachi Coir)'],
+      ['+919840000401', 'Seller (Pasumai Eco)'],
+      ['+919840000501', 'Customer (Priya)'],
+      ['+919000000001', 'Admin (Dev Demo)'],
+    ];
+    document.getElementById('demoBtns').innerHTML = demoAccounts.map(([ph, lbl]) =>
+      `<button class="btn" onclick="demoLogin('${ph}')">${lbl}</button>`
+    ).join('');
+
+    async function demoLogin(phone) {
+      const res = await api('/auth/demo-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone })
+      });
+      token = res.access_token;
+      currentUser = res.user;
+      document.getElementById('authStatus').textContent =
+        `Logged in as ${currentUser.profile?.full_name || currentUser.phone} (${currentUser.role})`;
+      alert('Logged in as ' + currentUser.role);
+    }
+
+    async function sendOtp() {
+      const phone = document.getElementById('otpPhone').value.trim();
+      const res = await api('/auth/request-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone })
+      });
+      document.getElementById('otpResult').textContent =
+        `Provider: ${res.provider} | Dev OTP Preview: ${res.dev_otp_preview || 'Sent'}`;
+    }
+
+    loadImpact();
+    loadListings();
+    loadProducts();
+    loadTrace();
+  </script>
+</body>
+</html>

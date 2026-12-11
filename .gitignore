@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+firebase-service-account.json
+
+# Local dev databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+backups/*.sql
+backups/*.dump
+backups/*.gz
+
+# Flutter / Dart
+mobile_app/.dart_tool/
+mobile_app/.packages
+mobile_app/build/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/.metadata
+mobile_app/ios/Flutter/.last_build_id
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+*.iml
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env.*
+!.env.example
+.env.*
+!.env.example
+**/firebase-service-account*.json
